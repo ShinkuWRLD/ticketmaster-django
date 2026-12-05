@@ -1,0 +1,87 @@
+{% extends 'events/base.html' %}
+
+{% block content %}
+<div class="container-fluid py-4">
+
+    <div class="text-center mb-4">
+        <h1>Ticketmaster</h1>
+        <h2 class="h5 text-body-secondary">Quickly find tickets around you</h2>
+    </div>
+
+    <form action="{% url 'check_search' %}" method="GET">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <label for="genre" class="visually-hidden">Genre</label>
+                <label for="city" class="visually-hidden">City</label>
+                <div class="input-group mb-3">
+                    <input type="text" name="genre" id="genre" class="form-control" list="genreOptions" placeholder="Type to search by genre" value="{{ genre }}">
+                    <input type="text" name="city" id="city" class="form-control" placeholder="Enter a city e.g., Hartford" value="{{ city }}">
+                    <button type="submit" class="btn btn-primary"><i class="bi bi-search"></i> SEARCH</button>
+                </div>
+                <datalist id="genreOptions">
+                    <option value="Music"></option>
+                    <option value="Sports"></option>
+                    <option value="Theater"></option>
+                    <option value="Family"></option>
+                    <option value="Arts & Theater"></option>
+                    <option value="Concerts"></option>
+                    <option value="Comedy"></option>
+                    <option value="Dance"></option>
+                </datalist>
+
+                {% if error %}
+                    <div class="alert alert-danger" role="alert">{{ error }}</div>
+                {% endif %}
+            </div>
+        </div>
+    </form>
+
+    {% if events %}
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="bg-body shadow rounded p-4">
+                    <p class="text-body-secondary">Showing {{ events|length }} events</p>
+
+                    {% for event in events %}
+                        <div class="card mb-3">
+                            <div class="row g-0">
+                                <div class="col-md-4">
+                                    <img src="{{ event.image }}" class="img-fluid rounded-start" alt="{{ event.name }}">
+                                </div>
+                                <div class="col-md-8">
+                                    <div class="card-body">
+                                        <h5 class="card-title">{{ event.name }}</h5>
+                                        <p class="card-text text-primary-emphasis mb-2">
+                                            <i class="bi bi-calendar-event"></i> {{ event.date }}
+                                            &nbsp; <i class="bi bi-clock"></i> {{ event.time }}
+                                        </p>
+                                        <p class="card-text mb-1">
+                                            <i class="bi bi-geo-alt-fill"></i> <strong>{{ event.venue }}</strong>
+                                        </p>
+                                        <p class="card-text text-body-secondary">
+                                            {{ event.address }}, {{ event.city }}, {{ event.state }}
+                                        </p>
+                                        <a href="{{ event.url }}" target="_blank" class="btn btn-outline-primary mb-1">
+                                            <i class="bi bi-ticket-perforated"></i> Find Tickets
+                                        </a>
+                                        <a href="{% url 'event_comments' event.id %}" class="btn btn-outline-secondary mb-1">
+                                            <i class="bi bi-chat-dots"></i> Comments
+                                        </a>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    {% elif searched %}
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="alert alert-info">No events found. Try a different genre or city.</div>
+            </div>
+        </div>
+    {% endif %}
+
+</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends 'events/base.html' %}
+
+{% block title %}All comments{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <h1 class="h3 mb-3"><i class="bi bi-chat-dots"></i> All comments</h1>
+
+            {% for comment in comments %}
+                <div class="card mb-2 shadow-sm">
+                    <div class="card-body">
+                        <a href="{% url 'event_comments' comment.event_id %}" class="fw-semibold text-decoration-none">{{ comment.event_name }}</a>
+                        <p class="card-text my-2">{{ comment.text|linebreaksbr }}</p>
+                        <small class="text-body-secondary"><i class="bi bi-clock"></i> {{ comment.created_at|date:"M j, Y g:i A" }}</small>
+                    </div>
+                </div>
+            {% empty %}
+                <div class="alert alert-info">No comments yet. Search for an event and leave one!</div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+{% endblock %}
